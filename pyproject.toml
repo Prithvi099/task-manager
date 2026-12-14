@@ -1,0 +1,14 @@
+[project]
+name = "task-manager"
+version = "1.0.0"
+description = "FastAPI backend revision project"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]",
+    "sqlmodel",
+    "pydantic-settings",
+]
+
+[tool.uv]
+package = false
