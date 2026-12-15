@@ -1,8 +1,7 @@
 from pydantic import BaseModel,ConfigDict,Field
-from datetime import datetime,timezone
+from datetime import datetime
 
 class TaskCreate(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
     title : str = Field(min_length=1,max_length=100)
     description : str|None = None
     priority : int = Field(default=1,ge=1,le=5)
@@ -14,6 +13,7 @@ class TaskUpdate(BaseModel):
     priority : int|None = Field(default=None,ge=1,le=5)
     
 class TaskRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
     id : int 
     title : str
     description : str|None = None
