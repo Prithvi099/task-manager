@@ -2,9 +2,11 @@ from fastapi import APIRouter , HTTPException , status
 from backend.dependencies import SessionDep
 from backend.models import Task 
 from backend.schemas import TaskCreate , TaskRead , TaskUpdate
+from sqlmodel import select
+from typing import List
 router=APIRouter(prefix="/tasks",tags=["tasks"])
 
-@router.post("",response_model=TaskRead)
+@router.post("",response_model=TaskRead,status_code=status.HTTP_201_CREATED)
 def create_task(data:TaskCreate,session:SessionDep):
     task=Task.model_validate(data)
     
@@ -13,7 +15,7 @@ def create_task(data:TaskCreate,session:SessionDep):
     session.refresh(task)
     return task
 
-@router.get("",response_model=TaskRead)
+@router.get("/{task_id}",response_model=TaskRead,status_code=status.HTTP_200_OK)
 def get_task(task_id:int,session:SessionDep):
     tasks=session.get(Task,task_id)
     if tasks is None:
@@ -24,7 +26,7 @@ def get_task(task_id:int,session:SessionDep):
     return tasks
 
 
-@router.patch("",response_model=TaskRead)
+@router.patch("/{task_id}",response_model=TaskRead,status_code=status.HTTP_201_CREATED)
 def update_task(task_id:int,session:SessionDep,data:TaskUpdate):
     task=session.get(Task,task_id)
     if task is None:
@@ -55,5 +57,9 @@ def delete_task(task_id:int,session:SessionDep):
         )
     session.delete(task)
     session.commit()
-    session.refresh(task)
     return "task deleted"
+
+@router.get("",response_model=List[TaskRead],status_code=status.HTTP_200_OK)
+def list_tasks(session:SessionDep):
+    all_tasks=session.exec(select(Task)).all()
+    return all_tasks
