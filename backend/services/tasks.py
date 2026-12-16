@@ -46,3 +46,12 @@ def delete_task(task_id:int,session:Session):
 def list_tasks(session:Session):
     all_tasks=session.exec(select(Task)).all()
     return all_tasks
+
+def get_task(task_id:int,session:Session):
+    tasks=session.get(Task,task_id)
+    if tasks is None:
+            raise HTTPException(
+                status_code=404,
+                detail="result not found"
+            )
+    return tasks

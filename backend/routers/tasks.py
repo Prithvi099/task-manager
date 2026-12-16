@@ -15,16 +15,10 @@ def create_task(data:TaskCreate,session:SessionDep):
 
 @router.get("/{task_id}",response_model=TaskRead,status_code=status.HTTP_200_OK)
 def get_task(task_id:int,session:SessionDep):
-    tasks=session.get(Task,task_id)
-    if tasks is None:
-        raise HTTPException(
-            status_code=404,
-            detail="result not found"
-        )
-    return tasks
+    return tasks_service.get_task(task_id,session)
 
 
-@router.patch("/{task_id}",response_model=TaskRead,status_code=status.HTTP_201_CREATED)
+@router.patch("/{task_id}",response_model=TaskRead,status_code=status.HTTP_200_OK)
 def update_task(task_id:int,session:SessionDep,data:TaskUpdate):
     return tasks_service.update_task(data,task_id,session)
   
