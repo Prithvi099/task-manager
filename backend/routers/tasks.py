@@ -3,7 +3,7 @@ from backend.services import tasks as tasks_service
 from backend.dependencies import SessionDep
 from backend.models import Task 
 from backend.schemas import TaskCreate , TaskRead , TaskUpdate
-from sqlmodel import select
+
 from typing import List
 router=APIRouter(prefix="/tasks",tags=["tasks"])
 from backend.config import settings
