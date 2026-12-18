@@ -1,5 +1,4 @@
 from fastapi import APIRouter,status,Query
-from requests import session
 from backend.services import tasks as tasks_service
 from backend.dependencies import SessionDep
 from backend.models import Task 
@@ -29,7 +28,7 @@ def delete_task(task_id:int,session:SessionDep):
     return tasks_service.delete_task(task_id,session)
 
 @router.get("",response_model=List[TaskRead],status_code=status.HTTP_200_OK)
-def list_tasks(session:session ,
+def list_tasks(session:SessionDep,
  completed: bool | None = None,
  priority: int | None = Query(None , ge=1 , le=5),
  search: str | None = None,
