@@ -54,12 +54,12 @@ def list_tasks(session:Session,completed:bool|None=None,priority:int|None=None,s
     if search:
         statement=statement.where(Task.title.contains(search , autoescape=True))
     
-    if sort_desc is not None :
-        statement=statement.order_by(Task.created_at.sort_desc() , Task.id.sort_desc())
+    if sort_desc:
+        statement=statement.order_by(Task.created_at.desc() , Task.id.desc())
     else:
-        statement=statement.order_by(Task.created_at.sort_aesc() , Task.id.sort_aesc())
+        statement=statement.order_by(Task.created_at.asc() , Task.id.asc())
         
-    statement=statement.where(Task.offset(offset).limit(limit))
+    statement=statement.offset(offset).limit(limit)
     
     return session.exec(statement).all()
 
