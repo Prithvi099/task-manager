@@ -43,9 +43,26 @@ def delete_task(task_id:int,session:Session):
     session.delete(task)
     session.commit()
     
-def list_tasks(session:Session):
-    all_tasks=session.exec(select(Task)).all()
-    return all_tasks
+def list_tasks(session:Session,completed:bool|None=None,priority:int|None=None,search:str|None=None,offset:int=0,limit:int=10,sort_desc:bool=True):
+    statement=select(Task)
+    if completed is not None:
+        statement=statement.where(Task.completed == completed)
+    
+    if priority is not None:
+        statement=statement.where(Task.priority == priority)
+        
+    if search:
+        statement=statement.where(Task.title.contains(search , autoescape=True))
+    
+    if sort_desc is not None :
+        statement=statement.order_by(Task.created_at.sort_desc() , Task.id.sort_desc())
+    else:
+        statement=statement.order_by(Task.created_at.sort_aesc() , Task.id.sort_aesc())
+        
+    statement=statement.where(Task.offset(offset).limit(limit))
+    
+    return session.exec(statement).all()
+
 
 def get_task(task_id:int,session:Session):
     tasks=session.get(Task,task_id)
